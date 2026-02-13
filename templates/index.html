@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSyncer Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for additional flair */
+        .log-entry {
+            transition: all 0.2s ease-in-out;
+        }
+        .log-entry:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+        }
+        .sync-button {
+            transition: all 0.3s ease;
+        }
+        .sync-button:hover {
+            transform: scale(1.05);
+        }
+        .sync-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="container mx-auto p-6 max-w-4xl">
+        <!-- Header -->
+        <div class="header text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">ShopSyncer Dashboard</h1>
+            <p class="text-gray-600">Sync your Shopify inventory with BigCommerce effortlessly</p>
+        </div>
+
+        <!-- Sync Button -->
+        <div class="sync-button text-center mb-8">
+            <button id="syncButton" onclick="triggerSync()" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 sync-button">
+                Manual Sync
+            </button>
+        </div>
+
+        <!-- Logs Section -->
+        <div class="logs bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Recent Logs</h2>
+            {% if logs %}
+                {% for log in logs %}
+                    <div class="log-entry p-4 mb-3 border-l-4 {% if log.status == 'success' %}border-green-500{% else %}border-red-500{% endif %} rounded-r-lg bg-gray-50">
+                        <p class="text-gray-700">
+                            <span class="font-medium">{{ log.timestamp }}</span> - 
+                            <span class="font-semibold {{ 'text-green-600' if log.status == 'success' else 'text-red-600' }}">{{ log.status | upper }}</span>: 
+                            {{ log.product }} (SKU: {{ log.sku or 'N/A' }}, Inventory: {{ log.inventory }})
+                        </p>
+                        {% if log.error %}
+                            <p class="text-red-600 text-sm mt-1">Error: {{ log.error }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-gray-500 text-center">No logs available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        async function triggerSync() {
+            const syncButton = document.getElementById('syncButton');
+            syncButton.disabled = true;
+            syncButton.textContent = 'Syncing...';
+            try {
+                const response = await fetch('/sync', { method: 'POST' });
+                const data = await response.json();
+                if (data.status === 'success') {
+                    alert('Sync completed successfully!');
+                    window.location.reload();
+                } else {
+                    alert('Sync failed: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error triggering sync: ' + error.message);
+            } finally {
+                syncButton.disabled = false;
+                syncButton.textContent = 'Manual Sync';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 8829006217393,
+    "product": "abc",
+    "inventory": 2000,
+    "sku": "ssgsg",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-08 00:54:55"
+  },
+  {
+    "id": 8829012312241,
+    "product": "Car",
+    "inventory": 100,
+    "sku": "8829012312241-46287355707569",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-08 00:54:56"
+  },
+  {
+    "id": 8828788441265,
+    "product": "Iphone",
+    "inventory": 15,
+    "sku": "8828788441265-46286842626225",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-08 00:54:58"
+  },
+  {
+    "id": 8828951953585,
+    "product": "samsung",
+    "inventory": 20,
+    "sku": "pwd_123",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-08 00:54:59"
+  },
+  {
+    "id": 8828810526897,
+    "product": "xyz",
+    "inventory": 10,
+    "sku": "pst11",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-08 00:55:00"
+  },
+  {
+    "id": 8829003563185,
+    "product": "xyz1",
+    "inventory": 200,
+    "sku": "jbalava",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-08 00:55:02"
+  }
+]

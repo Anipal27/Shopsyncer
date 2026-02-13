@@ -1,0 +1,29 @@
+[
+  {
+    "id": 8828951953585,
+    "product": "samsung",
+    "inventory": 20,
+    "sku": "pwd_123",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-07 23:19:21"
+  },
+  {
+    "id": 8828787490993,
+    "product": "T-shirt",
+    "inventory": 0,
+    "sku": null,
+    "status": "error",
+    "error": "Failed to update product 'T-shirt'. Status code: 422, Response: {\"status\":422,\"title\":\"Invalid field(s): sku\",\"type\":\"https://developer.bigcommerce.com/api-docs/getting-started/api-status-codes\",\"errors\":{\"sku\":\"sku must be of type string\"}}",
+    "timestamp": "2025-10-07 23:19:22"
+  },
+  {
+    "id": 8828810526897,
+    "product": "xyz",
+    "inventory": 10,
+    "sku": "pst11",
+    "status": "success",
+    "error": "",
+    "timestamp": "2025-10-07 23:19:24"
+  }
+]
